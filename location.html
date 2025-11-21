@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Locations – Cake Bakery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="contact-info">
+                    <span>📞 +91 8884366663</span>
+                    <span>✉️ info@cakewala.in</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/cakewala__/" target="_blank">Instagram</a>
+                    <a href="https://www.facebook.com/cakewala/" target="_blank">Facebook</a>
+                </div>
+            </div>
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">🍰 Cake Bakery</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="bakes.html">Bakes</a></li>
+                    <li><a href="merchandise.html">Merchandise</a></li>
+                    <li class="active"><a href="location.html">Locations</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Locations Section -->
+    <section class="locations-section">
+        <div class="container">
+            <h1>Our Locations</h1>
+            <p>Visit us at any of our convenient locations. We're always happy to serve you!</p>
+            
+            <div class="locations-container">
+                <!-- Main Branch -->
+                <div class="location-card">
+                    <h2>Main Bakery</h2>
+                    <div class="location-info">
+                        <p><strong>Address:</strong> 123 Bakery Street, Sweet City, 123456</p>
+                        <p><strong>Phone:</strong> +91 8884366663</p>
+                        <p><strong>Hours:</strong> 9:00 AM - 9:00 PM, Daily</p>
+                        <p><strong>Specialty:</strong> Full range of cakes, pastries, and bakery items</p>
+                    </div>
+                    <div id="map1" class="map-container"></div>
+                </div>
+                
+                <!-- Downtown Branch -->
+                <div class="location-card">
+                    <h2>Downtown Branch</h2>
+                    <div class="location-info">
+                        <p><strong>Address:</strong> 456 Downtown Avenue, Sweet City, 123457</p>
+                        <p><strong>Phone:</strong> +91 8884366664</p>
+                        <p><strong>Hours:</strong> 10:00 AM - 10:00 PM, Daily</p>
+                        <p><strong>Specialty:</strong> Premium cakes and custom orders</p>
+                    </div>
+                    <div id="map2" class="map-container"></div>
+                </div>
+                
+                <!-- Mall Outlet -->
+                <div class="location-card">
+                    <h2>Mall Outlet</h2>
+                    <div class="location-info">
+                        <p><strong>Address:</strong> 789 Mega Mall, Food Court, Sweet City, 123458</p>
+                        <p><strong>Phone:</strong> +91 8884366665</p>
+                        <p><strong>Hours:</strong> 11:00 AM - 11:00 PM, Daily</p>
+                        <p><strong>Specialty:</strong> Quick bites, coffee, and desserts</p>
+                    </div>
+                    <div id="map3" class="map-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Script -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        // Initialize maps when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Main Bakery Map
+            const map1 = L.map('map1').setView([12.9716, 77.5946], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map1);
+            L.marker([12.9716, 77.5946]).addTo(map1)
+                .bindPopup('Cake Bakery - Main Branch')
+                .openPopup();
+
+            // Downtown Branch Map
+            const map2 = L.map('map2').setView([12.9816, 77.6046], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map2);
+            L.marker([12.9816, 77.6046]).addTo(map2)
+                .bindPopup('Cake Bakery - Downtown Branch')
+                .openPopup();
+
+            // Mall Outlet Map
+            const map3 = L.map('map3').setView([12.9616, 77.5846], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map3);
+            L.marker([12.9616, 77.5846]).addTo(map3)
+                .bindPopup('Cake Bakery - Mall Outlet')
+                .openPopup();
+        });
+    </script>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Cake Bakery. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
